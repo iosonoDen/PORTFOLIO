@@ -2,15 +2,23 @@ import type { SkillGroup } from '@/types/content';
 
 export const skillGroups: SkillGroup[] = [
   {
+    id: 'languages',
+    title: 'Languages',
+    items: [
+      { id: 'typescript', label: 'TypeScript' },
+      { id: 'javascript', label: 'JavaScript' },
+      { id: 'python', label: 'Python' },
+    ],
+  },
+  {
     id: 'frontend',
     title: 'Frontend',
     items: [
-      { id: 'typescript', label: 'TypeScript' },
       { id: 'react', label: 'React' },
       { id: 'nextjs', label: 'Next.js' },
-      { id: 'tailwind', label: 'Tailwind CSS' },
       { id: 'angular', label: 'Angular' },
       { id: 'vue', label: 'Vue.js' },
+      { id: 'tailwind', label: 'Tailwind CSS' },
       { id: 'html5', label: 'HTML5' },
       { id: 'css3', label: 'CSS3' },
     ],
@@ -19,25 +27,16 @@ export const skillGroups: SkillGroup[] = [
     id: 'backend',
     title: 'Backend & Data',
     items: [
-      { id: 'javascript', label: 'JavaScript' },
       { id: 'nodejs', label: 'Node.js' },
-      { id: 'mongodb', label: 'MongoDB' },
-      { id: 'python', label: 'Python' },
-      { id: 'php', label: 'PHP' },
-      { id: 'csharp', label: 'C#' },
-      { id: 'java', label: 'Java' },
+      { id: 'mysql', label: 'MySQL' },
     ],
   },
   {
-    id: 'quality',
-    title: 'Quality & Delivery',
+    id: 'devops',
+    title: 'DevOps & Tools',
     items: [
-      { id: 'github', label: 'GitHub' },
       { id: 'git', label: 'Git' },
-      { id: 'gitlabci', label: 'GitLab CI' },
-      { id: 'docker', label: 'Docker' },
-      { id: 'agile', label: 'Agile Method' },
-      { id: 'regression', label: 'Regression Testing' },
+      { id: 'github', label: 'GitHub' },
     ],
   },
   {
@@ -46,6 +45,14 @@ export const skillGroups: SkillGroup[] = [
     items: [
       { id: 'figma', label: 'Figma' },
       { id: 'canva', label: 'Canva' },
+    ],
+  },
+  {
+    id: 'practices',
+    title: 'Practices',
+    items: [
+      { id: 'agile', label: 'Agile/Scrum' },
+      { id: 'regression', label: 'Regression Testing' },
       { id: 'user-centered', label: 'User-Centered Design' },
     ],
   },

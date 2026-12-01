@@ -13,10 +13,10 @@ The homepage is one scroll. The header stays on top and jumps to each section; *
 | Section | What it does |
 | --- | --- |
 | **Hero** | Name, location, short pitch, portrait, `1+` years and `9+` technologies in production. |
-| **Work** | Current projects (DevPulse, Financy, Zafferano Milano), each with a screenshot and a short description. |
+| **Work** | Current projects (MARVELIST, Zafferano Milano), each with a screenshot and a short description. |
 | **About** | Origin story with a childhood photo. |
 | **Experience** | MADIC (Beta Testing Specialist, Nov 2024–present) and Vodafone (L2 Technical Support, 2022–2024). |
-| **Skills** | Tools grouped by how they are used: Frontend, Backend & Data, Quality & Delivery, Design. Not a logo wall. |
+| **Skills** | Tools grouped by how they are used: Languages, Frontend, Backend & Data, DevOps & Tools, Design, Practices. Not a logo wall. |
 | **Contact** | Email, LinkedIn, GitHub, and Instagram. There is no contact form; mail is the conversion path. |
 
 The design is dark, high-contrast, and cinematic: orange accent, Inter for text. Clickable controls scale slightly on hover with a white glow, and darken on press.
