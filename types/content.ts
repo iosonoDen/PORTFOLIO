@@ -45,6 +45,7 @@ export type CaseStudy = {
   id: string;
   title: string;
   description: string;
+  href: string;
   image: ImageAsset;
 };
 
