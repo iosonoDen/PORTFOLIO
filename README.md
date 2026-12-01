@@ -4,7 +4,7 @@ Personal site of **Dennis Oteri**, Front End Developer based between Canegrate, 
 
 The site is a single-page portfolio built to be read by recruiters and hiring managers in one sitting: who I am, what I ship, where I have worked, and how to contact me. Copy, stats, and projects live in typed files — not in a CMS — so the page stays honest, fast, and easy to update.
 
-Live site: [iosonoden.github.io/website-portfolio](https://iosonoden.github.io/website-portfolio/) · Source: [iosonoDen/website-portfolio](https://github.com/iosonoDen/website-portfolio)
+Live site: [dennisoteri.vercel.app](https://dennisoteri.vercel.app/) · Source: [iosonoDen/PORTFOLIO](https://github.com/iosonoDen/PORTFOLIO)
 
 ## What a visitor sees
 
@@ -28,7 +28,7 @@ You do not log into an admin panel. You edit TypeScript content, then the App Ro
 1. Change facts in `content/` (`profile.ts`, `experience.ts`, `work.ts`, `skills.ts`, `site.ts`).
 2. Swap images in `public/images/` or the CV in `public/dennis-oteri-cv.pdf`, and keep `width`/`height` in `content/` in sync.
 3. Run `npm run dev` and check the homepage.
-4. Commit. CI lints, type-checks, tests, and builds on `main` and `develop`; every push to `main` deploys to GitHub Pages.
+4. Commit. CI lints, type-checks, tests, and builds on `main` and `develop`; every push to `main` deploys to Vercel.
 
 Navigation, the CV, the about copy, and the share image live in `content/site.ts`. Social links and the email address live in `content/profile.ts`; the contact block, the floating email button, and the JSON-LD all read from there, so they stay in sync.
 
@@ -59,7 +59,7 @@ public/                 Logo, images, CV PDF
 
 **Motion.** No animation library. `Reveal` is a server-rendered wrapper; one `IntersectionObserver` in `RevealObserver` fades in the sections that start below the fold, so content already on screen is never hidden after load and nothing is hidden without JavaScript. The mobile menu, icon swap, and hover states are CSS transitions. `CountUp` renders the final number on the server and animates only when the stat is in view. `prefers-reduced-motion` disables all of it.
 
-**SEO and sharing.** `layout.tsx` sets title, description, Open Graph, and Twitter cards. The share image is `public/images/og-image.jpg` (1200×630 JPEG — LinkedIn does not reliably render WebP). A Person JSON-LD block exposes name, role, email, Milan, and social URLs. `NEXT_PUBLIC_SITE_URL` makes those URLs absolute; the Pages workflow sets it for production.
+**SEO and sharing.** `layout.tsx` sets title, description, Open Graph, and Twitter cards. The share image is `public/images/og-image.jpg` (1200×630 JPEG — LinkedIn does not reliably render WebP). A Person JSON-LD block exposes name, role, email, Milan, and social URLs. `NEXT_PUBLIC_SITE_URL` makes those URLs absolute; when it is not set they use `https://dennisoteri.vercel.app`.
 
 **Images.** A static export has no image optimizer, so files in `public/` are served exactly as committed: keep them sized for how they are displayed. The portrait and about photo are high-quality originals; project screenshots are WebP. Files in `public/` referenced from code go through `withBasePath()` so they also resolve when the site is served from a sub-path.
 
@@ -75,7 +75,7 @@ public/                 Logo, images, CV PDF
 | Motion | CSS transitions + `IntersectionObserver` |
 | Tests | Vitest (`tests/`) |
 | CI | GitHub Actions: `npm ci`, lint, `tsc --noEmit`, tests, `next build` on Node 22 |
-| Hosting | GitHub Pages, deployed by `.github/workflows/nextjs.yml` |
+| Hosting | Vercel, deployed on every push to `main` |
 | Quality | ESLint (next), Prettier |
 
 A contact form or any other server-side feature would need a host that runs Node (for example Vercel) and dropping `output: 'export'`.
@@ -92,7 +92,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000). If that port is taken, Next picks the next free one and prints it in the terminal.
 
-`.env.local` only needs `NEXT_PUBLIC_SITE_URL` for local OG URLs. Leave `NEXT_PUBLIC_BASE_PATH` empty unless you want to reproduce the GitHub Pages sub-path locally (`/website-portfolio`). Never commit `.env.local`.
+`.env.local` only needs `NEXT_PUBLIC_SITE_URL` if you want local OG URLs. Leave `NEXT_PUBLIC_BASE_PATH` empty unless the site is served from a sub-path. Never commit `.env.local`.
 
 ## Scripts
 
@@ -108,7 +108,7 @@ Open [http://localhost:3000](http://localhost:3000). If that port is taken, Next
 
 ## Deployment
 
-Every push to `main` runs `.github/workflows/nextjs.yml`: install, tests, static build, then deploy of `out/` to GitHub Pages. The workflow reads the site URL and base path (`/website-portfolio`) from `actions/configure-pages` and passes them to the build, so the same code works on a project page, a user page, or a custom domain. In the repository settings, **Pages → Source** must be **GitHub Actions**.
+The site is hosted on Vercel at [dennisoteri.vercel.app](https://dennisoteri.vercel.app/). Vercel is connected to this repository: every push to `main` builds the static export and publishes it, and other branches get preview deployments. No base path is needed. If the domain changes, set `NEXT_PUBLIC_SITE_URL` in the Vercel project settings (or update the fallback in `app/layout.tsx`) so link previews point to the new address.
 
 ## Git workflow
 

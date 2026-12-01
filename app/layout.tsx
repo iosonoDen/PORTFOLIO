@@ -32,8 +32,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  // Absolute base for share-image and canonical URLs; link previews need the public domain.
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://dennisoteri.vercel.app',
   ),
   applicationName: siteName,
   title: {
