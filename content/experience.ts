@@ -20,8 +20,8 @@ export const experiences: Experience[] = [
     location: 'Gerenzano (VA)',
     period: 'September 2022 → May 2024',
     outcomes: [
-      'Advanced L2 diagnosis for network and ISP anomalies;',
-      'Resolved critical connectivity issues including bandwidth degradation and intermittent drops;',
+      'Performed advanced L2 diagnosis of network and ISP anomalies.',
+      'Resolved critical connectivity issues including bandwidth degradation and intermittent drops.',
       'Guided clients through advanced configuration of cascaded routers, mesh extenders and IoT integrations.',
     ],
   },

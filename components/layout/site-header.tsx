@@ -17,7 +17,7 @@ export function SiteHeader() {
     >
       <Container className="grid min-h-16 grid-cols-[auto_1fr_auto] items-center gap-4">
         <a
-          href="#top"
+          href={withBasePath('/')}
           aria-label={`${profile.name}, home`}
           className="interactive-hit inline-flex rounded-md p-1 group-has-[[aria-expanded=true]]/header:pointer-events-none group-has-[[aria-expanded=true]]/header:opacity-40"
         >
@@ -39,7 +39,7 @@ export function SiteHeader() {
               <li key={item.href}>
                 <a
                   className="interactive-hit inline-flex whitespace-nowrap rounded-full px-2 py-2 font-bold transition-colors hover:text-[var(--ink)] lg:px-3"
-                  href={item.href}
+                  href={withBasePath(item.href)}
                 >
                   {item.label}
                 </a>
@@ -67,7 +67,7 @@ export function SiteHeader() {
                   >
                     <a
                       className="flex min-h-14 items-center border-b border-[var(--line)] text-lg font-bold text-[var(--ink)]"
-                      href={item.href}
+                      href={withBasePath(item.href)}
                     >
                       {item.label}
                     </a>

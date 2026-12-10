@@ -5,10 +5,10 @@ const email = 'dennis.oteri@gmail.com';
 export const profile: Profile = {
   name: 'Dennis Oteri',
   role: 'Front End Developer',
-  location: 'Milan, Italy | Varese, Italy\nCanton Ticino, Switzerland - Available to move',
+  location: 'Milan, Italy | Varese, Italy\nCanton Ticino, Switzerland - Open to relocation',
   email,
   headline: 'Dennis Oteri',
-  lede: 'I create interfaces designed to have a tangible impact on the feasibility of the project. I design and develop eye-catching interfaces for products destined to take the market by storm.',
+  lede: 'I build interfaces that make a tangible difference to how a project comes together. I design and develop eye-catching interfaces for products built to take the market by storm.',
   photo: {
     src: '/images/dennis-oteri.webp',
     alt: 'Portrait of Dennis Oteri against a red backdrop, wearing a black polo shirt.',
@@ -22,7 +22,7 @@ export const profile: Profile = {
     { label: 'Instagram', href: 'https://www.instagram.com/dennis.oteri/' },
   ],
   stats: [
-    { value: 1, suffix: '+', label: 'Years of experience' },
+    { value: 3, suffix: '+', label: 'Years of experience' },
     { value: 9, suffix: '+', label: 'Technologies in production' },
   ],
 };
