@@ -1,6 +1,6 @@
 # Dennis Oteri — Portfolio
 
-Personal site of **Dennis Oteri**, Front End Developer based between Canegrate, Milan.
+Personal site of **Dennis Oteri**, Front End Developer based in the Milan and Varese area (Italy), open to working in Canton Ticino (Switzerland).
 
 The site is a single-page portfolio built to be read by recruiters and hiring managers in one sitting: who I am, what I ship, where I have worked, and how to contact me. Copy, stats, and projects live in typed files — not in a CMS — so the page stays honest, fast, and easy to update.
 
@@ -26,9 +26,9 @@ The design is dark, high-contrast, and cinematic: orange accent, Inter for text.
 You do not log into an admin panel. You edit TypeScript content, then the App Router renders it.
 
 1. Change facts in `content/` (`profile.ts`, `experience.ts`, `work.ts`, `skills.ts`, `site.ts`).
-2. Swap images in `public/images/` or the CV in `public/dennis-oteri-cv.pdf`, and keep `width`/`height` in `content/` in sync.
+2. Swap images in `public/images/` or the CV in `public/dennis-oteri-cv.pdf` (keep it light: the current one is about 160 kB; emoji icons in the Word file embed the whole Segoe UI Emoji font, about 4 MB, so compress the export), and keep `width`/`height` in `content/` in sync.
 3. Run `npm run dev` and check the homepage.
-4. Commit. CI lints, type-checks, tests, and builds on `main` and `develop`; every push to `main` deploys to Vercel.
+4. Commit. CI lints, type-checks, tests, and builds every push and pull request to `main`; every push to `main` deploys to Vercel.
 
 Navigation, the CV, the about copy, and the share image live in `content/site.ts`. Social links and the email address live in `content/profile.ts`; the contact block, the floating email button, and the JSON-LD all read from there, so they stay in sync.
 
@@ -112,10 +112,9 @@ The site is hosted on Vercel at [dennisoteri.vercel.app](https://dennisoteri.ver
 
 ## Git workflow
 
-- `main` — production-ready code
-- `develop` — integration
-- `feature/*` — one focused change
+- `main` — production-ready code, deployed by Vercel
+- `feature/*` — one focused change, merged into `main` through a pull request (Vercel builds a preview for it)
 
 Conventional Commits, for example: `feat(hero): enlarge stats labels`.
 
-Pushes and pull requests to `main` and `develop` run the CI workflow in `.github/workflows/ci.yml`.
+Pushes and pull requests to `main` run the CI workflow in `.github/workflows/ci.yml`.
