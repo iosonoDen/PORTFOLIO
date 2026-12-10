@@ -18,7 +18,7 @@ export const caseStudies: CaseStudy[] = [
     id: 'website-restaurant',
     title: 'ZAFFERANO MILANO',
     description:
-      'Fine-dining website for "Zafferano Milano" (Made Up Enterprise). A cinematic intro leads to the dinner, explain the menu and the booking page for the clients.',
+      'Fine-dining website for "Zafferano Milano", a fictional restaurant. A cinematic intro leads into the dining experience, the menu and a booking page for guests.',
     href: 'https://zafferano-milano.vercel.app/',
     image: {
       src: '/images/projects/website-restaurant.webp',
