@@ -14,12 +14,13 @@ export const aboutPhoto: ImageAsset = {
   height: 558,
 };
 
-export const navigation = [
-  { href: '#work', label: 'Projects' },
-  { href: '#about', label: 'About Me' },
-  { href: '#experience', label: 'Jobs Journey' },
-  { href: '#skills', label: 'Stacks' },
-  { href: '#contact', label: 'Contacts' },
+// Root-relative so the links also work from project detail pages.
+export const navigation: { href: PublicPath; label: string }[] = [
+  { href: '/#work', label: 'Projects' },
+  { href: '/#about', label: 'About Me' },
+  { href: '/#experience', label: 'Jobs Journey' },
+  { href: '/#skills', label: 'Stacks' },
+  { href: '/#contact', label: 'Contacts' },
 ];
 
 export const cv: { href: PublicPath; label: string; filename: string } = {

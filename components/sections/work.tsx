@@ -21,9 +21,7 @@ export function Work() {
           {caseStudies.map((study, index) => (
             <Reveal key={study.id} delay={index * 0.08}>
               <a
-                href={study.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={withBasePath(`/projects/${study.id}`)}
                 className="group relative flex min-h-[20rem] flex-col justify-end overflow-hidden border border-[var(--line)] bg-[var(--surface-elevated)] p-5 transition-[transform,border-color] duration-300 hover:border-[var(--accent-strong)] sm:min-h-[24rem] sm:p-8 md:hover:-translate-y-1"
               >
                 <Image
@@ -40,11 +38,10 @@ export function Work() {
                     {study.description}
                   </p>
                   <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--accent-strong)]">
-                    Visit site
-                    <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
-                      ↗
+                    View project
+                    <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">
+                      →
                     </span>
-                    <span className="sr-only">(opens in a new tab)</span>
                   </span>
                 </div>
               </a>

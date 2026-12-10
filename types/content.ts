@@ -41,12 +41,24 @@ export type Experience = {
   outcomes: string[];
 };
 
+export type CaseStudyFact = {
+  label: string;
+  value: string;
+};
+
 export type CaseStudy = {
+  /** URL slug: the detail page lives at /projects/{id}. */
   id: string;
   title: string;
   description: string;
   href: string;
   image: ImageAsset;
+  /** One-line pitch shown under the title on the detail page. */
+  tagline: string;
+  facts: CaseStudyFact[];
+  overview: string[];
+  features: string[];
+  stack: string[];
 };
 
 export type Profile = {
