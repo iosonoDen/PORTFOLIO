@@ -47,8 +47,8 @@ export const caseStudies: CaseStudy[] = [
     image: {
       src: '/images/projects/website-restaurant.webp',
       alt: 'Zafferano Milano homepage with a plated pasta dish and the restaurant navigation.',
-      width: 1024,
-      height: 488,
+      width: 2048,
+      height: 978,
     },
     tagline: 'A fine-dining website for a fictional Milanese restaurant.',
     facts: [
