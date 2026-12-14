@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Archivo, Space_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { profile } from '@/content/profile';
@@ -7,10 +7,17 @@ import { shareImage, siteName } from '@/content/site';
 
 import './globals.css';
 
-const inter = Inter({
+const archivo = Archivo({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-sans',
+});
+
+const spaceMono = Space_Mono({
+  subsets: ['latin'],
+  weight: '400',
+  display: 'swap',
+  variable: '--font-mono',
 });
 
 const description = profile.lede;
@@ -28,7 +35,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#070707',
+  themeColor: '#131211',
 };
 
 export const metadata: Metadata = {
@@ -88,7 +95,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${archivo.variable} ${spaceMono.variable}`}>
       <body>
         <script id="person-jsonld" type="application/ld+json">
           {JSON.stringify(jsonLd).replace(/</g, '\\u003c')}

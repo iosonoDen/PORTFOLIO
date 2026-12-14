@@ -8,17 +8,17 @@ type SectionHeadingProps = {
 export function SectionHeading({ id, eyebrow, title, description }: SectionHeadingProps) {
   return (
     <header className="max-w-3xl">
-      <p className="mb-3 text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[var(--accent-strong)] sm:mb-4 sm:text-xs sm:tracking-[0.18em]">
+      <p className="mb-3 font-mono text-[0.8125rem] text-[var(--accent)]">
         {eyebrow}
       </p>
       <h2
         id={id}
-        className="text-[2.05rem] font-semibold leading-[1.08] tracking-[-0.05em] text-[var(--ink)] sm:text-6xl sm:leading-none sm:tracking-[-0.065em]"
+        className="text-[2.5rem] font-medium leading-[1.05] tracking-[-0.03em] text-[var(--ink)] sm:text-[4rem]"
       >
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 max-w-2xl text-[0.95rem] leading-7 text-[var(--muted)] sm:mt-6 sm:text-lg">
+        <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--muted)] sm:text-[1.0625rem]">
           {description}
         </p>
       ) : null}

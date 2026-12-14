@@ -7,7 +7,7 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="border-y border-[var(--line)] bg-[var(--surface)] py-16 sm:py-32"
+      className="border-t border-[var(--line)] py-16 sm:py-24"
       aria-labelledby="experience-title"
     >
       <Container>
@@ -19,46 +19,41 @@ export function Experience() {
             description="Below, you'll find a list of all my work experience since I finished secondary school."
           />
         </Reveal>
-        <ol className="mt-10 space-y-8 sm:mt-16 sm:space-y-10">
-          {experiences.map((role, index) => (
-            <li key={role.id}>
-              <Reveal delay={index * 0.08}>
-                <article
-                  className={
-                    index === 0
-                      ? 'grid gap-4 sm:gap-6 lg:grid-cols-[18rem_minmax(0,1fr)]'
-                      : 'grid gap-4 border-t border-[var(--line)] pt-8 sm:gap-6 sm:pt-10 lg:grid-cols-[18rem_minmax(0,1fr)]'
-                  }
-                >
-                  <div>
-                    <p className="text-sm text-[var(--muted)]">{role.period}</p>
-                    <p className="mt-1 text-sm text-[var(--muted)] sm:mt-2">
-                      {role.location}
-                    </p>
+        <Reveal delay={0.06}>
+          <ol className="mt-10 divide-y divide-[var(--line)] rounded-[1.25rem] border border-[var(--line)] bg-[var(--surface)]">
+            {experiences.map((role) => (
+              <li key={role.id}>
+                <article className="grid gap-4 p-6 sm:p-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-10">
+                  <div className="flex flex-col gap-1.5 font-mono text-[0.8125rem] text-[var(--accent)]">
+                    <p>{role.period}</p>
+                    <p>{role.location}</p>
                   </div>
-                  <div>
-                    <h3 className="text-2xl font-semibold tracking-[-0.05em] sm:text-3xl">
+                  <div className="flex flex-col gap-2.5">
+                    <h3 className="text-[1.625rem] font-semibold leading-tight tracking-[-0.01em]">
                       {role.role}
                     </h3>
-                    <p className="mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-strong)] sm:text-sm">
-                      {role.company}
-                    </p>
+                    <p className="text-[0.9375rem] text-[var(--muted)]">{role.company}</p>
                     {role.summary ? (
-                      <p className="mt-4 max-w-3xl text-[0.95rem] leading-7 text-[var(--muted)] sm:mt-5 sm:text-base">
+                      <p className="mt-1.5 text-base leading-7 text-[var(--muted)]">
                         {role.summary}
                       </p>
                     ) : null}
-                    <ul className="mt-4 max-w-3xl space-y-2 text-sm leading-6 text-[var(--muted)] sm:mt-5">
+                    <ul className="mt-1.5 flex flex-col gap-2 text-base leading-7 text-[var(--muted)]">
                       {role.outcomes.map((outcome) => (
-                        <li key={outcome}>→ {outcome}</li>
+                        <li key={outcome} className="flex gap-2.5">
+                          <span aria-hidden="true" className="font-mono text-[var(--accent)]">
+                            ›
+                          </span>
+                          <span>{outcome}</span>
+                        </li>
                       ))}
                     </ul>
                   </div>
                 </article>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
       </Container>
     </section>
   );

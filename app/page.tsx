@@ -2,7 +2,6 @@ import { EmailFab } from '@/components/layout/email-fab';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SkipLink } from '@/components/layout/skip-link';
-import { CursorGlow } from '@/components/motion/cursor-glow';
 import { RevealObserver } from '@/components/motion/reveal-observer';
 import { About } from '@/components/sections/about';
 import { Contact } from '@/components/sections/contact';
@@ -16,7 +15,6 @@ export default function HomePage() {
     <>
       <SkipLink />
       <RevealObserver />
-      <CursorGlow />
       <SiteHeader />
       <EmailFab />
       <main id="top">
