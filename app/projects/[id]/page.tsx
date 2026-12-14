@@ -6,7 +6,6 @@ import { EmailFab } from '@/components/layout/email-fab';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SkipLink } from '@/components/layout/skip-link';
-import { CursorGlow } from '@/components/motion/cursor-glow';
 import { RevealObserver } from '@/components/motion/reveal-observer';
 import { Reveal } from '@/components/motion/reveal';
 import { Button } from '@/components/ui/button';
@@ -57,7 +56,7 @@ export async function generateMetadata({
 }
 
 const eyebrow =
-  'text-[0.7rem] font-bold uppercase tracking-[0.16em] text-[var(--accent-strong)] sm:text-xs sm:tracking-[0.18em]';
+  'font-mono text-[0.8125rem] text-[var(--accent)]';
 
 export default async function ProjectPage({ params }: { params: Params }) {
   const { id } = await params;
@@ -74,7 +73,6 @@ export default async function ProjectPage({ params }: { params: Params }) {
     <>
       <SkipLink />
       <RevealObserver />
-      <CursorGlow />
       <SiteHeader />
       <EmailFab />
       <main id="top">
@@ -89,7 +87,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
             <p className={`${eyebrow} mt-8 sm:mt-12`}>Project</p>
             <h1
               id="project-title"
-              className="mt-3 text-[2.6rem] font-semibold leading-none tracking-[-0.06em] sm:mt-4 sm:text-8xl sm:tracking-[-0.07em]"
+              className="mt-3 text-[2.6rem] font-semibold leading-none tracking-[-0.055em] sm:mt-4 sm:text-8xl"
             >
               {study.title}
             </h1>
@@ -105,14 +103,14 @@ export default async function ProjectPage({ params }: { params: Params }) {
           </Container>
 
           <Container>
-            <div className="relative overflow-hidden border border-[var(--line)] bg-[var(--surface-elevated)]">
+            <div className="rounded-[1.25rem] border border-[var(--line-strong)] bg-[var(--bezel)] p-3.5">
               <Image
                 src={withBasePath(study.image.src)}
                 alt={study.image.alt}
                 width={study.image.width}
                 height={study.image.height}
-                sizes="(min-width: 1440px) 1344px, 100vw"
-                className="h-auto w-full"
+                sizes="(min-width: 1240px) 1176px, 100vw"
+                className="h-auto w-full rounded-[0.625rem]"
                 priority
               />
             </div>
@@ -124,10 +122,10 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 <dl className="grid grid-cols-2 gap-x-6 gap-y-6 lg:grid-cols-1">
                   {study.facts.map((fact) => (
                     <div key={fact.label}>
-                      <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+                      <dt className="font-mono text-xs text-[var(--subtle)]">
                         {fact.label}
                       </dt>
-                      <dd className="mt-1 text-base font-semibold text-[var(--ink)]">
+                      <dd className="mt-1 text-base font-medium text-[var(--ink)]">
                         {fact.value}
                       </dd>
                     </div>
@@ -160,7 +158,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                           key={feature}
                           className="bg-[var(--surface)] p-5 text-[0.95rem] leading-7 text-[var(--muted)] sm:p-6"
                         >
-                          <span aria-hidden="true" className="mr-2 text-[var(--accent-strong)]">
+                          <span aria-hidden="true" className="mr-2 text-[var(--accent)]">
                             →
                           </span>
                           {feature}
@@ -179,7 +177,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
                       {study.stack.map((tech) => (
                         <li
                           key={tech}
-                          className="rounded-full border border-[var(--line)] bg-white/[0.03] px-4 py-2 text-sm font-semibold text-[var(--ink)]"
+                          className="rounded-md border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-2 font-mono text-sm text-[var(--ink)] shadow-[inset_0_-2px_0_var(--line)]"
                         >
                           {tech}
                         </li>
@@ -205,11 +203,11 @@ export default async function ProjectPage({ params }: { params: Params }) {
                 <span className="text-sm font-semibold text-[var(--muted)]">
                   Next project
                 </span>
-                <span className="inline-flex items-center gap-4 text-3xl font-semibold tracking-[-0.05em] transition-colors group-hover:text-[var(--accent-strong)] sm:text-6xl">
+                <span className="inline-flex items-center gap-4 text-3xl font-semibold tracking-[-0.04em] transition-colors group-hover:text-[var(--accent)] sm:text-6xl">
                   {next.title}
                   <span
                     aria-hidden="true"
-                    className="transition-transform duration-300 group-hover:translate-x-2"
+                    className="transition-transform duration-300 group-hover:translate-x-1"
                   >
                     →
                   </span>

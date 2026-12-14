@@ -26,7 +26,7 @@ export function SiteHeader() {
             alt=""
             width={90}
             height={60}
-            className="h-8 w-[4.5rem] object-contain invert"
+            className="h-7 w-auto object-contain invert"
             priority
           />
         </a>
@@ -34,11 +34,11 @@ export function SiteHeader() {
           className="hidden justify-self-center md:block"
           aria-label="Primary navigation"
         >
-          <ul className="flex items-center gap-1 text-sm text-[var(--muted)] lg:gap-2">
+          <ul className="flex items-center gap-1 text-[0.95rem] text-[var(--muted)] lg:gap-3">
             {navigation.map((item) => (
               <li key={item.href}>
                 <a
-                  className="interactive-hit inline-flex whitespace-nowrap rounded-full px-2 py-2 font-bold transition-colors hover:text-[var(--ink)] lg:px-3"
+                  className="interactive-hit inline-flex whitespace-nowrap rounded-md px-2 py-2 font-medium hover:text-[var(--ink)] lg:px-3"
                   href={withBasePath(item.href)}
                 >
                   {item.label}
@@ -66,7 +66,7 @@ export function SiteHeader() {
                     style={{ animationDelay: `${80 + index * 45}ms` }}
                   >
                     <a
-                      className="flex min-h-14 items-center border-b border-[var(--line)] text-lg font-bold text-[var(--ink)]"
+                      className="flex min-h-14 items-center border-b border-[var(--line)] text-lg font-medium text-[var(--ink)]"
                       href={withBasePath(item.href)}
                     >
                       {item.label}

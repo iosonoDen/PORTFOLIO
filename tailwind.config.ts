@@ -5,11 +5,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: '#070707',
-        surface: '#111111',
-        ink: '#f5f4f0',
-        muted: '#a3a3a3',
-        accent: '#ff5a1f',
+        canvas: '#131211',
+        surface: '#1c1b19',
+        ink: '#f0ece6',
+        muted: '#aba59c',
+        accent: '#f26b4f',
+      },
+      fontFamily: {
+        mono: ['var(--mono)'],
       },
     },
   },

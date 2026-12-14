@@ -9,13 +9,20 @@ function SkillTile({ id, label }: SkillItem) {
   const Icon = skillIcons[id];
 
   return (
-    <li>
-      <div className="interactive-hit flex h-full min-h-[5.25rem] flex-col items-center justify-center gap-2 rounded-lg bg-[var(--surface-elevated)] px-2 py-3 text-center sm:min-h-[6.25rem] sm:gap-2.5">
-        <Icon className="h-8 w-8 text-white sm:h-9 sm:w-9" />
-        <span className="text-[0.65rem] font-semibold leading-tight text-[var(--ink)] sm:text-xs">
-          {label}
-        </span>
-      </div>
+    <li className="group relative">
+      <span
+        role="img"
+        aria-label={label}
+        className="flex h-[3.75rem] w-[3.75rem] items-center justify-center rounded-[0.625rem] border border-[var(--line-strong)] bg-[var(--surface)] text-[var(--ink)] shadow-[inset_0_-2px_0_var(--line)]"
+      >
+        <Icon className="h-7 w-7" />
+      </span>
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 whitespace-nowrap rounded-md border border-[var(--line)] bg-[var(--surface-elevated)] px-2.5 py-1 font-mono text-xs text-[var(--ink)] opacity-0 transition-opacity duration-150 group-hover:opacity-100"
+      >
+        {label}
+      </span>
     </li>
   );
 }
@@ -24,7 +31,7 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="py-16 sm:py-32"
+      className="border-t border-[var(--line)] py-16 sm:py-24"
       aria-labelledby="skills-title"
     >
       <Container>
@@ -36,14 +43,14 @@ export function Skills() {
             description="Sorted by usage."
           />
         </Reveal>
-        <div className="mt-10 divide-y divide-[var(--line)] border-y border-[var(--line)] sm:mt-12">
+        <div className="mt-10 divide-y divide-[var(--line)] border-y border-[var(--line)]">
           {skillGroups.map((group, index) => (
             <Reveal key={group.id} delay={index * 0.06}>
-              <article className="grid gap-4 py-6 sm:gap-5 sm:py-8 lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start">
-                <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-[var(--accent-strong)] sm:text-lg">
+              <article className="grid items-center gap-4 py-6 lg:grid-cols-[13.75rem_minmax(0,1fr)] lg:gap-10">
+                <h3 className="text-[1.0625rem] font-medium">
                   {group.title}
                 </h3>
-                <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-8">
+                <ul className="flex flex-wrap gap-2.5">
                   {group.items.map((item) => (
                     <SkillTile key={item.id} id={item.id} label={item.label} />
                   ))}

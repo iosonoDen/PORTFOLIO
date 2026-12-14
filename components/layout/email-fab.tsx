@@ -35,12 +35,12 @@ export function EmailFab() {
       <div className="group relative">
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap text-xs font-semibold tracking-[0.16em] text-[var(--ink)] opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100"
+          className="pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap font-mono text-xs text-[var(--ink)] opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100"
         >
-          EMAIL ME
+          Email me
         </span>
         <a
-          className="interactive-hit inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent-strong)] text-[#140804]"
+          className="interactive-hit inline-flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--on-accent)] shadow-[0_8px_24px_rgba(0,0,0,0.35)] hover:bg-[#f47f67]"
           href={`mailto:${profile.email}`}
           aria-label="E-mail me"
         >
