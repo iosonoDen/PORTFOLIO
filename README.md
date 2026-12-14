@@ -1,120 +1,77 @@
-# Dennis Oteri — Portfolio
+# Dennis Oteri
 
-Personal site of **Dennis Oteri**, Front End Developer based in the Milan and Varese area (Italy), open to working in Canton Ticino (Switzerland).
+Front end developer in Milan and Varese, open to work in Canton Ticino.
+This repo is my portfolio: one page, two project pages, a CV to download.
 
-The site is a single-page portfolio built to be read by recruiters and hiring managers in one sitting: who I am, what I ship, where I have worked, and how to contact me. Copy, stats, and projects live in typed files — not in a CMS — so the page stays honest, fast, and easy to update.
+**[dennisoteri.vercel.app](https://dennisoteri.vercel.app/)**
 
-Live site: [dennisoteri.vercel.app](https://dennisoteri.vercel.app/) · Source: [iosonoDen/PORTFOLIO](https://github.com/iosonoDen/PORTFOLIO)
+![Home page of the portfolio](docs/home.webp)
 
-## What a visitor sees
+## What's on the site
 
-The homepage is one scroll. The header stays on top and jumps to each section; **Download CV** lives in the header (and in the mobile menu) and serves `/dennis-oteri-cv.pdf`. A floating **E-mail me** button (`mailto:`) follows the page and slides away when the contact section is near.
-
-| Section | What it does |
-| --- | --- |
-| **Hero** | Name, location, short pitch, portrait, `1+` years and `9+` technologies in production. |
-| **Work** | Current projects (MARVELIST, Zafferano Milano), each with a screenshot and a short description. |
-| **About** | Origin story with a childhood photo. |
-| **Experience** | MADIC (Beta Testing Specialist, Nov 2024–present) and Vodafone (L2 Technical Support, 2022–2024). |
-| **Skills** | Tools grouped by how they are used: Languages, Frontend, Backend & Data, DevOps & Tools, Design, Practices. Not a logo wall. |
-| **Contact** | Email, LinkedIn, GitHub, and Instagram. There is no contact form; mail is the conversion path. |
-
-The design is dark, high-contrast, and cinematic: orange accent, Inter for text. Clickable controls scale slightly on hover with a white glow, and darken on press.
-
-## How it works in practice
-
-You do not log into an admin panel. You edit TypeScript content, then the App Router renders it.
-
-1. Change facts in `content/` (`profile.ts`, `experience.ts`, `work.ts`, `skills.ts`, `site.ts`).
-2. Swap images in `public/images/` or the CV in `public/dennis-oteri-cv.pdf` (keep it light: the current one is about 160 kB; emoji icons in the Word file embed the whole Segoe UI Emoji font, about 4 MB, so compress the export), and keep `width`/`height` in `content/` in sync.
-3. Run `npm run dev` and check the homepage.
-4. Commit. CI lints, type-checks, tests, and builds every push and pull request to `main`; every push to `main` deploys to Vercel.
-
-Navigation, the CV, the about copy, and the share image live in `content/site.ts`. Social links and the email address live in `content/profile.ts`; the contact block, the floating email button, and the JSON-LD all read from there, so they stay in sync.
-
-TypeScript guards the content: every skill `id` must have an icon in `components/ui/skill-icons.tsx`, and every social `label` must have an icon in `components/ui/social-links.tsx`. `tests/content-assets.test.ts` fails if a path in `content/` points to a file that is not in `public/`.
-
-## Architecture
-
-```
-app/                    Next.js App Router
-  layout.tsx            Metadata, Inter font, schema.org Person JSON-LD
-  page.tsx              Composes header + sections + footer
-  robots.ts             Allows crawlers (static)
-  globals.css           Design tokens, .interactive-hit, reveal and mobile menu motion
-content/                Source of truth for copy and facts
-types/content.ts        Shared TypeScript contracts
-components/
-  layout/               Header, mobile menu, footer, skip link, email button
-  sections/             Hero, work, about, experience, skills, contact
-  ui/                   Button, container, section heading, count-up, icons
-  motion/               Reveal, reveal observer, cursor glow
-lib/                    cn() class helper, withBasePath() for public/ files
-public/                 Logo, images, CV PDF
-```
-
-**Rendering.** The site is a static export (`output: 'export'` in `next.config.ts`): `npm run build` writes plain HTML, CSS, and JS to `out/`. Everything is a Server Component except five small client components — `MobileNav`, `EmailFab`, `CountUp`, `CursorGlow`, and `RevealObserver` — so the home page ships about 8 kB of its own JavaScript on top of the React/Next runtime. The mobile menu content is rendered on the server and passed to `MobileNav`, which only owns the open state.
-
-**Navigation.** Section links are plain `<a href="#…">`. The browser does the scrolling: `scroll-padding-top` keeps sections clear of the sticky header and `scroll-behavior: smooth` is turned off for `prefers-reduced-motion`. The skip link moves keyboard focus into the page. In the mobile menu, Tab moves from the toggle into the menu, leaving the menu or pressing Escape closes it.
-
-**Motion.** No animation library. `Reveal` is a server-rendered wrapper; one `IntersectionObserver` in `RevealObserver` fades in the sections that start below the fold, so content already on screen is never hidden after load and nothing is hidden without JavaScript. The mobile menu, icon swap, and hover states are CSS transitions. `CountUp` renders the final number on the server and animates only when the stat is in view. `prefers-reduced-motion` disables all of it.
-
-**SEO and sharing.** `layout.tsx` sets title, description, Open Graph, and Twitter cards. The share image is `public/images/og-image.jpg` (1200×630 JPEG — LinkedIn does not reliably render WebP). A Person JSON-LD block exposes name, role, email, Milan, and social URLs. `NEXT_PUBLIC_SITE_URL` makes those URLs absolute; when it is not set they use `https://dennisoteri.vercel.app`.
-
-**Images.** A static export has no image optimizer, so files in `public/` are served exactly as committed: keep them sized for how they are displayed. The portrait and about photo are high-quality originals; project screenshots are WebP. Files in `public/` referenced from code go through `withBasePath()` so they also resolve when the site is served from a sub-path.
-
-**Accessibility.** Skip link, sticky header with `scroll-padding`, visible focus rings, semantic landmarks (`header`, `main`, `nav`, labelled sections), keyboard-usable menu, and reduced-motion support. The CV is a real file download, not a gate behind a form.
+- **Projects**: MARVELIST and Zafferano Milano, each with a screenshot and its own page at `/projects/<id>`
+- **About Me**: how a PlayStation 1 and a CRT TV got me into this
+- **Jobs Journey**: MADIC (Beta Testing Specialist, 2024 to now) and Vodafone (L2 Technical Support, 2022 to 2024)
+- **Stacks**: the tools I ship with, grouped by what I use them for
+- **Contacts**: email, LinkedIn, GitHub, Instagram. No form, just mail
 
 ## Stack
 
-| Layer | Choice |
-| --- | --- |
-| Framework | Next.js 15 (App Router, static export), React 19 |
-| Language | TypeScript (strict) |
-| Styling | Tailwind CSS 3, CSS variables in `app/globals.css` |
-| Motion | CSS transitions + `IntersectionObserver` |
-| Tests | Vitest (`tests/`) |
-| CI | GitHub Actions: `npm ci`, lint, `tsc --noEmit`, tests, `next build` on Node 22 |
-| Hosting | Vercel, deployed on every push to `main` |
-| Quality | ESLint (next), Prettier |
+Next.js 15 as a static export, React 19, TypeScript, Tailwind CSS 3, Vitest.
+Archivo and Space Mono for type, `#131211` background, `#F26B4F` accent.
+Hosted on Vercel.
 
-A contact form or any other server-side feature would need a host that runs Node (for example Vercel) and dropping `output: 'export'`.
+## Run it
 
-## Local development
-
-Node 22 is the CI version. npm 10 is what the lockfile is generated with.
+Node 22, npm 10.
 
 ```bash
 npm install
-cp .env.example .env.local
-npm run dev
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000). If that port is taken, Next picks the next free one and prints it in the terminal.
+| Command              | Does                    |
+| -------------------- | ----------------------- |
+| `npm run build`      | Static export to `out/` |
+| `npm start`          | Serves `out/`           |
+| `npm run lint`       | ESLint                  |
+| `npm run type-check` | TypeScript, no emit     |
+| `npm test`           | Vitest                  |
 
-`.env.local` only needs `NEXT_PUBLIC_SITE_URL` if you want local OG URLs. Leave `NEXT_PUBLIC_BASE_PATH` empty unless the site is served from a sub-path. Never commit `.env.local`.
+`.env.example` has two optional variables: `NEXT_PUBLIC_SITE_URL` for link previews, `NEXT_PUBLIC_BASE_PATH` only if the site runs under a sub-path.
 
-## Scripts
+## Changing content
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Development server |
-| `npm run build` | Static export to `out/` |
-| `npm start` | Serve `out/` locally (`npx serve`) |
-| `npm run lint` | ESLint |
-| `npm run type-check` | TypeScript without emit |
-| `npm test` | Vitest once |
-| `npm run test:watch` | Vitest watch mode |
+There is no CMS. Text and data live in `content/`:
 
-## Deployment
+| File            | Holds                                        |
+| --------------- | -------------------------------------------- |
+| `profile.ts`    | Name, role, location, stats, social links    |
+| `work.ts`       | Projects and their detail pages              |
+| `experience.ts` | Jobs                                         |
+| `skills.ts`     | Stacks                                       |
+| `site.ts`       | Navigation, About text, CV link, share image |
 
-The site is hosted on Vercel at [dennisoteri.vercel.app](https://dennisoteri.vercel.app/). Vercel is connected to this repository: every push to `main` builds the static export and publishes it, and other branches get preview deployments. No base path is needed. If the domain changes, set `NEXT_PUBLIC_SITE_URL` in the Vercel project settings (or update the fallback in `app/layout.tsx`) so link previews point to the new address.
+Images go in `public/images/`, the CV in `public/dennis-oteri-cv.pdf`.
+Keep `width` and `height` in `content/` in step with the files: the static export serves images as they are, with no resizing.
+`tests/content-assets.test.ts` fails if a path in `content/` points to a missing file.
 
-## Git workflow
+## Layout
 
-- `main` — production-ready code, deployed by Vercel
-- `feature/*` — one focused change, merged into `main` through a pull request (Vercel builds a preview for it)
+```
+app/          pages, layout, metadata, global styles
+components/   layout, sections, ui, motion
+content/      everything the site says
+lib/          small helpers
+public/       images, logo, CV
+tests/        Vitest
+```
 
-Conventional Commits, for example: `feat(hero): enlarge stats labels`.
+Almost everything renders on the server. Four small client components handle the mobile menu, the floating email button, the counters and the scroll reveal.
+Motion is CSS only and turns off with `prefers-reduced-motion`.
 
-Pushes and pull requests to `main` run the CI workflow in `.github/workflows/ci.yml`.
+## Releases
+
+`main` is what's live: every push deploys to Vercel.
+Each change goes through a `release/x.y.z` branch and a pull request. CI runs lint, type-check, tests and build on every pull request.
+The version shown in the footer comes from `package.json`.
